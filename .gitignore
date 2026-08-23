@@ -1,0 +1,8 @@
+# Secrets — LinkedIn tokens and the Anthropic API key live here. Never commit.
+.env
+.env.*
+!.env.example
+
+node_modules/
+npm-debug.log*
+.DS_Store

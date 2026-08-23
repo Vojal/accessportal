@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Street Smart — Content Studio</title>
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Street Smart — Content Studio</h1>
+    <span class="tag">draft → approve → publish</span>
+    <div class="pills" id="status-pills">
+      <span class="pill">checking…</span>
+    </div>
+  </header>
+
+  <section class="panel">
+    <h2>Content angle</h2>
+    <div class="angle-bar">
+      <div>
+        <label for="angle">The angle — one idea, stated plainly</label>
+        <textarea id="angle" rows="4" placeholder="e.g. Why 'saving on small things' is the wrong end of the problem when your rent is 45% of your take-home"></textarea>
+      </div>
+      <div>
+        <label for="notes">Extra direction (optional)</label>
+        <textarea id="notes" rows="4" placeholder="e.g. lead with the rent math, keep it under 1,000 characters on LinkedIn, no questions at the end"></textarea>
+      </div>
+    </div>
+    <div class="row" style="margin-top:0.9rem">
+      <button class="primary" id="generate">Generate drafts</button>
+      <button class="ghost" id="clear-drafts">Clear</button>
+      <span class="spacer"></span>
+      <span class="hint" id="usage"></span>
+    </div>
+    <p class="cadence" id="cadence"></p>
+  </section>
+
+  <div class="drafts" id="drafts">
+
+    <section class="panel card" data-platform="linkedin">
+      <header>
+        <span class="badge linkedin">LinkedIn</span>
+        <h3>Post</h3>
+        <span class="count" data-count="linkedin"></span>
+      </header>
+      <div class="field">
+        <textarea id="li-body" rows="10" data-autosize placeholder="Generate drafts, or write straight into this box."></textarea>
+      </div>
+      <footer>
+        <button class="primary" data-approve="linkedin">Approve → queue</button>
+        <button class="ghost" data-copy="linkedin">Copy</button>
+      </footer>
+    </section>
+
+    <section class="panel card" data-platform="instagram">
+      <header>
+        <span class="badge instagram">Instagram</span>
+        <h3>Caption &amp; carousel</h3>
+        <span class="count" data-count="instagram"></span>
+      </header>
+      <div class="field">
+        <label for="ig-caption">Caption</label>
+        <textarea id="ig-caption" rows="5" data-autosize></textarea>
+      </div>
+      <div class="field">
+        <label>Carousel slides</label>
+        <div id="ig-slides"></div>
+        <div class="row" style="margin-top:0.5rem">
+          <button class="ghost" id="ig-add-slide">+ slide</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="ig-hashtags">Hashtags (space or comma separated, no #)</label>
+        <textarea id="ig-hashtags" rows="2"></textarea>
+      </div>
+      <p class="note">
+        Instagram will not accept a text-only post. These slides have to be
+        rendered as graphics before anything can be published — that build is
+        Phase 2, so this card is approve-and-copy only for now.
+      </p>
+      <footer>
+        <button class="primary" data-approve="instagram">Approve → queue</button>
+        <button class="ghost" data-copy="instagram">Copy</button>
+      </footer>
+    </section>
+
+    <section class="panel card" data-platform="facebook">
+      <header>
+        <span class="badge facebook">Facebook</span>
+        <h3>Post</h3>
+        <span class="count" data-count="facebook"></span>
+      </header>
+      <div class="field">
+        <textarea id="fb-body" rows="8" data-autosize></textarea>
+      </div>
+      <p class="note">
+        Meta's API only posts to a Facebook <em>Page</em>, never a personal
+        profile. Auto-publish here is Phase 2 — copy and paste until then.
+      </p>
+      <footer>
+        <button class="primary" data-approve="facebook">Approve → queue</button>
+        <button class="ghost" data-copy="facebook">Copy</button>
+      </footer>
+    </section>
+
+  </div>
+
+  <section class="queue">
+    <div class="row" style="margin-bottom:0.75rem">
+      <h2 style="margin:0">Ready to post <span class="hint" id="queue-count"></span></h2>
+      <span class="spacer"></span>
+      <button class="ghost danger" id="clear-posted">Clear published</button>
+    </div>
+    <div id="queue"></div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script type="module" src="/studio.js"></script>
+</body>
+</html>
